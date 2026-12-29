@@ -61,3 +61,14 @@ Son komut sorgu bazında CSV verisini standart çıktıya yazar. Paneldeki **CSV
 2. Performans ekranında 6. sorguyu açın. Tek ilgili belge için AP ve RR değerlerinin 1 ve 1/3 olduğunu gösterin.
 3. “veritabanı dizinleri” sorgusuyla tam sözcük eşleşmesinin sınırını gösterin. “veri tabanı indeks” yazarak yeniden deneyin.
 4. CSV çıktısını açın. 28. sorgunun 15 ilgili belgesinden en fazla 10 tanesinin getirilebildiğini gösterin.
+
+## Ek deney ve sorgu karşılaştırması
+
+Teknik rapor ve sonuclar.csv, 28 sorguluk ana deneyi anlatır. Performans sekmesindeki **Ek deney** seçeneği [8 ayrı sorguyu](data/extra.tsv) değerlendirir. İki kümenin ortalamaları ayrı hesaplanır. Ek sorgularda büyük harf, kelime tekrarı ve eş anlamlı ifadelerin sonuçlara etkisi incelenebilir.
+
+Ölçütü AP seçip **Yalnızca puanı farklı olanlar** kutusunu işaretleyin. Ana deneyde 6 sorgu kalır. En büyük fark 6. sorgudadır. Sorguyu açıp **Aramada dene** ile belge metinlerine dönebilirsiniz. Metin ve fark filtreleri sadece ayrıntı listesini etkiler. Grafik ve indirilen CSV seçili deneyin tamamını kapsar.
+
+    python evaluate.py --extra
+    python evaluate.py --extra --csv
+
+Ek deneyde iki model de Precision@10 için 0,11250, Recall@10 için 0,87500, MAP@10 için 0,85417 ve MRR@10 için 0,87500 elde etti. Aynı ortalamalar sıralamanın tamamen aynı olduğu anlamına gelmez. Örneğin 29. sorguda ilk sonuç aynı olsa da ikinci belge farklıdır.

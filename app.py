@@ -10,19 +10,20 @@ from evaluate import evaluate, export
 
 ENGINE = Engine()
 REPORT = evaluate(ENGINE)
+EXTRA = evaluate(ENGINE, "extra.tsv")
 STATIC = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
           "/app.js": ("app.js", "text/javascript")}
 
 
 class Handler(BaseHTTPRequestHandler):
-    def send(self, body, mime="application/json", status=200):
+    def send(self, body, mime="application/json", status=200, filename="sonuclar.csv"):
         if mime == "application/json":
             body = json.dumps(body, ensure_ascii=False).encode()
         self.send_response(status)
         self.send_header("Content-Type", mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         if mime == "text/csv":
-            self.send_header("Content-Disposition", "attachment; filename=sonuclar.csv")
+            self.send_header("Content-Disposition", f"attachment; filename={filename}")
         self.end_headers()
         self.wfile.write(body)
 
@@ -31,12 +32,17 @@ class Handler(BaseHTTPRequestHandler):
         if url.path in STATIC:
             name, mime = STATIC[url.path]
             self.send((ROOT / "web" / name).read_bytes(), mime)
-        elif url.path == "/analysis":
-            self.send(REPORT)
-        elif url.path == "/results.csv":
+        elif url.path in ("/analysis", "/results.csv"):
+            dataset = parse_qs(url.query).get("set", ["main"])[0]
+            if dataset not in ("main", "extra"):
+                return self.send({"error": "Deney bulunamadı."}, status=400)
+            report = EXTRA if dataset == "extra" else REPORT
+            if url.path == "/analysis":
+                return self.send(report)
             stream = io.StringIO()
-            export(REPORT, stream)
-            self.send(stream.getvalue().encode("utf-8-sig"), "text/csv")
+            export(report, stream)
+            self.send(stream.getvalue().encode("utf-8-sig"), "text/csv",
+                      filename="ek_sonuclar.csv" if dataset == "extra" else "sonuclar.csv")
         elif url.path == "/search":
             params = parse_qs(url.query)
             query = params.get("q", [""])[0].strip()

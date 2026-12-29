@@ -17,9 +17,9 @@ def metrics(ranking, relevant, k=10):
                 AP=ap, RR=1/ranks[0] if ranks else 0)
 
 
-def evaluate(engine):
+def evaluate(engine, dataset="queries.tsv"):
     rows = []
-    for case in read_rows("queries.tsv"):
+    for case in read_rows(dataset):
         gold = set(map(int, case["relevant"].split()))
         if not gold <= engine.docs.keys():
             raise ValueError(case["id"])
@@ -41,7 +41,7 @@ def export(result, stream):
 
 
 if __name__ == "__main__":
-    result = evaluate(Engine())
+    result = evaluate(Engine(), "extra.tsv" if "--extra" in sys.argv else "queries.tsv")
     if "--csv" in sys.argv:
         sys.stdout.reconfigure(encoding="utf-8", newline="")
         export(result, sys.stdout)
