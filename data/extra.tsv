@@ -1,0 +1,9 @@
+id	query	relevant	intent
+29	veri tabanı indeks	31	İndeks ile satır erişimi
+30	İKİLİ ARAMA AĞACI	21	Türkçe büyük harfle ağaç arama
+31	bellek bellek sayfa LRU	11 13	LRU ile sayfa değiştirme
+32	disk arızası çift eşlik	44	İki disk arızasına dayanabilen RAID seviyesi
+33	kuyruk yığın graf	22 23	Graf gezme yöntemlerinde kullanılan veri yapıları
+34	sözcük tekrarları	1	Terim sıklığının farklı kelimelerle ifade edilmesi
+35	manuel işlem geri ROLLBACK	34	Veri tabanı işlemini iptal etme
+36	ortalama kesinlik sıralama	7	MAP ölçütü
