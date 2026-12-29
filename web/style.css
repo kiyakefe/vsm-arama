@@ -58,3 +58,13 @@ a{padding:9px;white-space:nowrap}
 aside{grid-row:1}
 .line{font-size:14px}
 }
+
+.tools,#wins{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:14px 0 22px;padding:14px;background:#e4efe7;border-radius:12px}
+.tools label{font-size:14px;font-weight:bold}
+.tools select,#filter{background:white;border:1px solid #c5d7ce;border-radius:8px;font:15px Arial,sans-serif;max-width:100%}
+#different{flex:none;accent-color:#124f43;width:16px;height:16px;vertical-align:middle}
+#wins{background:#153b35;color:white;font-size:15px}
+#cases summary small{display:inline-block;background:#e6f2ef;padding:4px 8px;letter-spacing:0;border-radius:6px}
+.replay{margin-top:12px;background:#e4efe7}
+#weights span{overflow-wrap:anywhere}
+@media(max-width:720px){.tools label,.tools select{width:100%}.tools select{margin-top:5px}#filter{flex-basis:100%}}

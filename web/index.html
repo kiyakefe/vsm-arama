@@ -24,10 +24,19 @@
 <section id="panel" hidden>
 <small>İLK 10 SONUÇ &nbsp; / &nbsp; SMART</small>
 <h1>Performans karşılaştırması</h1>
+<div class="tools">
+<label>Deney <select id="dataset"><option value="main">Ana deney · 28 sorgu</option><option value="extra">Ek deney · 8 sorgu</option></select></label>
+<label>Ölçüt <select id="metric"><option value="AP">Ortalama kesinlik (AP)</option><option value="RR">İlk isabet (RR)</option><option value="P">Kesinlik (P)</option><option value="R">Duyarlılık (R)</option></select></label>
+</div>
 <div class="line"><span id="summary"></span><a href="/results.csv">CSV indir</a></div>
 <div id="chart"></div>
 <p>Çubuklar 0–1 ölçeğindedir. Kesinlik ve duyarlılık ilk 10 sonuçta ölçülür. MAP, ortalama kesinliklerin, MRR ise ilk ilgili sıranın terslerinin ortalamasıdır.</p>
-<h2>Sorgu ayrıntıları</h2><p>İlgili belgeleri ve iki sıralamayı görmek için sorguyu aç.</p><div id="cases"></div>
+<h2>Sorgu ayrıntıları</h2>
+<div id="wins" aria-live="polite"></div>
+<div class="tools">
+<input id="filter" type="search" placeholder="Sorgu veya konu ara" aria-label="Sorgu veya konu ara">
+<label><input id="different" type="checkbox"> Yalnızca puanı farklı olanlar</label>
+</div><p id="shown"></p><p>İlgili belgeleri ve iki sıralamayı görmek için sorguyu aç.</p><div id="cases"></div>
 </section>
 <footer id="meta"></footer></main>
 <script src="/app.js"></script>
