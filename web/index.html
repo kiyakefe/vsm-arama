@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İzdüşüm · VSM ve TF-IDF</title>
+<link rel="stylesheet" href="/style.css">
+<header><div class="wrap top">
+<strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#153b35"/><path d="M6 24L12 6M6 24L24 8M6 24L26 21" stroke="#c6f683" stroke-width="2.5"/></svg>İzdüşüm</strong>
+<nav><button id="find">Arama</button><button id="stats">Performans</button></nav>
+<small>PROJE 3.1</small></div></header>
+<main class="wrap">
+<section id="home">
+<small>VEKTÖR UZAYI MODELİ &nbsp; / &nbsp; TF-IDF</small>
+<h1>Bilgisayar bilimleri arşivi</h1>
+<form><div class="box"><input aria-label="Sorgu" required maxlength="250" value="karar ağacı" placeholder="Aranacak terimler">
+<select aria-label="SMART modeli"><option>ltc.ntc</option><option>nnc.atc</option></select>
+<button class="action">Ara</button></div></form>
+<div id="examples">Örnekler <button>sayfa değiştirme</button><button>terim sıklığı</button><button>RAID disk eşlik</button></div>
+<div class="layout"><div><h2 id="count" aria-live="polite"></h2><div id="list"></div></div>
+<aside><small>SORGU VEKTÖRÜ</small><h2 id="model"></h2><div id="weights"></div>
+<p id="unknown"></p><hr><p id="explain"></p>
+<details><summary>Skor nasıl okunur?</summary><p>Skor, L2 ile birim uzunluğa getirilen iki vektörün iç çarpımıdır. 1 aynı yönü gösterir. Sıfır skorlu belgeler listelenmez.</p></details></aside></div>
+</section>
+<section id="panel" hidden>
+<small>İLK 10 SONUÇ &nbsp; / &nbsp; SMART</small>
+<h1>Performans karşılaştırması</h1>
+<div class="line"><span id="summary"></span><a href="/results.csv">CSV indir</a></div>
+<div id="chart"></div>
+<p>Çubuklar 0–1 ölçeğindedir. Kesinlik ve duyarlılık ilk 10 sonuçta ölçülür. MAP, ortalama kesinliklerin, MRR ise ilk ilgili sıranın terslerinin ortalamasıdır.</p>
+<h2>Sorgu ayrıntıları</h2><p>İlgili belgeleri ve iki sıralamayı görmek için sorguyu aç.</p><div id="cases"></div>
+</section>
+<footer id="meta"></footer></main>
+<script src="/app.js"></script>
+</html>
