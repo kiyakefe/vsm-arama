@@ -1,0 +1,61 @@
+id	title	body
+1	Terim sıklığı	Bir terim belgede sık geçiyorsa ham TF artar. Logaritmik TF tekrarın ağırlığını sınırlar.
+2	Ters belge sıklığı	IDF nadir terim için yüksek ağırlık üretir. Belge sıklığı tüm koleksiyon büyüklüğüne eşitse IDF sıfır olur.
+3	Kosinüs benzerliği	İki vektör arasındaki açı küçüldükçe kosinüs benzerliği artar. L2 normalizasyonu sonrası iç çarpım yeterlidir.
+4	Vektör uzayı modeli	Belge ve sorgu aynı terim uzayında birer vektör olur. TF IDF ağırlıkları ile kosinüs benzerliği hesaplanabilir.
+5	Ters indeks	Her terim için belge numaraları ve terim sıklığı saklanır. Arama sırasında yalnız eşleşen listeler okunur.
+6	İlk on sonuç	Precision ilk on sonuç içinde ilgili belge oranını ölçer. Recall bulunan ilgili belgeleri tüm ilgili belge sayısına böler.
+7	Ortalama kesinlik	MAP sorgu başına ortalama kesinlik değerlerini birleştirir. İlgili her sonuç için o sıradaki precision kullanılır.
+8	İlk doğru yanıt	MRR ilk ilgili sonuç sırasının tersini sorgular üzerinde ortalar. İlk sıradaki yanıt en yüksek puanı getirir.
+9	Arama deneyi	Aynı sorgu kümesi ve aynı ilgili belge etiketleri ile iki arama modeli karşılaştırılır. Precision ve recall birlikte raporlanır.
+10	Sorgu genişletme	Sorgu metnine eş anlamlı terim eklemek recall değerini artırabilir. Alakasız sonuç sayısı da artabilir.
+11	Sayfa değiştirme	Fiziksel bellek dolduğunda yeni sayfa için bir kurban seçilir. FIFO ve LRU farklı seçim kuralları kullanır.
+12	FIFO kuyruğu	FIFO en önce yüklenen sayfa için çıkarma kararı verir. Sayfa isabeti kuyruk sırasını değiştirmez.
+13	LRU listesi	LRU en uzun süredir erişilmeyen sayfayı çıkarır. Her sayfa erişimi son kullanım sırasını günceller.
+14	Belady anomalisi	FIFO ile çerçeve sayısı arttığında daha fazla sayfa hatası oluşabilir. Bu duruma Belady anomalisi denir.
+15	Sanal bellek	İşletim sistemi sanal adresleri fiziksel adreslere çevirir. Sayfa tablosu bellek eşlemelerini saklar.
+16	Kilitlenme koşulları	Karşılıklı dışlama, elde tutup bekleme, zorla alamama ve döngüsel bekleme birlikte kilitlenme için gereklidir.
+17	Bankacı algoritması	Kaynak isteği geçici olarak karşılanır. Güvenli sıra bulunursa tahsis kalıcı olur ve kilitlenme riski yönetilir.
+18	Kaynak tahsis grafı	Süreç ve kaynak düğümleri arasında istek ve tahsis okları çizilir. Her kaynak türü tek örnekliyse döngü kilitlenme gösterir.
+19	Güvenli durum	Kalan kaynak ihtiyacı eldeki kaynak miktarını aşmayan süreç seçilir. Biten süreç kaynak bırakır ve güvenli sıra uzar.
+20	Mutex kilidi	Paylaşılan kaynak için aynı anda tek süreç kritik bölgeye girer. Ters sırada kilit alma döngüsel bekleme yaratabilir.
+21	İkili arama ağacı	Sol alt ağaç küçük, sağ alt ağaç büyük anahtarları tutar. Dengeli ağaç arama maliyetini düşürür.
+22	Genişlik öncelikli arama	BFS graf üzerinde komşuları kuyruk ile katman katman gezer. Ağırlıksız graf için en kısa yolu bulur.
+23	Derinlik öncelikli arama	DFS graf üzerinde bir dal boyunca ilerler. Geri dönüş için yığın veya özyineleme kullanılır.
+24	Öncelik kuyruğu	İkili yığın tam bir ikili ağaç biçimindedir. En büyük anahtar maksimum yığın kökünde tutulur.
+25	Karma tablosu	Farklı anahtarlar aynı hücreye düşerse çakışma olur. Zincirleme ile aynı hücre içinde arama yapılabilir.
+26	Karar ağacı	Karar ağacı sınıflandırma için özelliklere göre dallanır. Yaprak düğüm bir sınıf tahmini verir.
+27	Rastgele orman	Rastgele orman çok sayıda karar ağacı eğitir. Sınıflandırma için oy, regresyon için ortalama kullanılır.
+28	Boosting	Zayıf modeller sırayla eğitilir. Her yeni karar ağacı önceki modelin hatalarını azaltmaya çalışır.
+29	Çapraz doğrulama	Veri eşit boyuta yakın parçalara ayrılır. Her parça bir kez doğrulama için kullanılır ve model puanları ortalanır.
+30	F1 puanı	Sınıflandırma başarısı için precision ve recall harmonik ortalama ile birleştirilir. İkisi de sıfırsa F1 sıfır kabul edilebilir.
+31	Veri tabanı indeksi	SQL sorgusu bir indeks üzerinden ilgili satırlara erişebilir. Yeni indeks yazma maliyetini artırabilir.
+32	İlişkisel sorgu	SQL JOIN iki tablo arasında ortak anahtar ile bağlantı kurar. WHERE sonuç satırlarını filtreler.
+33	Birincil anahtar	Veri tabanı içinde her tablo satırı benzersiz bir anahtar ile tanımlanır. Birincil anahtar boş olamaz.
+34	İşlem bütünlüğü	Veri tabanı işlemi tamamen uygulanır veya geri alınır. SQL ROLLBACK bekleyen değişiklikleri iptal eder.
+35	Tablo normalizasyonu	İlişkisel veri tabanı tasarımında normalizasyon tekrar eden veri gruplarını ayırır. Güncelleme tutarsızlığı azalır.
+36	TCP bağlantısı	TCP taşıma katmanında sıralı ve güvenilir veri aktarımı sağlar. Kayıp paket için yeniden iletim yapılır.
+37	UDP datagramı	UDP bağlantı kurmadan veri gönderir. Taşıma katmanında paket teslimi ve sıra garantisi vermez.
+38	Alan adı çözümleme	DNS alan adını IP adresi ile eşler. DNS sorguları UDP veya TCP üzerinden taşınabilir.
+39	Web isteği	HTTP istemcisi sunucuya istek yollar. Sunucu durum kodu ve yanıt gövdesi döndürür.
+40	Ağ yönlendirme	Yönlendirici hedef IP adresi için uygun ağ yolunu seçer. Paket bir sonraki cihaza gönderilir.
+41	Disk şeritleme	RAID 0 veri bloklarını birden fazla disk üzerine dağıtır. Tek disk arızası veri kaybına yol açabilir.
+42	Disk aynalama	RAID 1 aynı veri için iki disk üzerinde kopya tutabilir. Bir disk bozulsa da diğer kopya okunabilir.
+43	Dağıtık eşlik	RAID 5 tek disk arızasına dayanır. Veri ve eşlik blokları farklı disk birimlerine dağıtılır.
+44	Çift eşlik	RAID 6 iki disk arızasına dayanabilir. İki bağımsız eşlik bilgisi için kapasite ayrılır.
+45	Yedekleme planı	RAID yanlışlıkla silinen dosyayı geri getirmez. Ayrı bir yedek kopya ve düzenli geri yükleme testi gerekir.
+46	Gezici alıcı	RTK konum düzeltmesi baz istasyonundan gezici alıcıya iletilir. Taşıyıcı faz ölçümü ile hassas konum elde edilir.
+47	Robot mesajları	ROS düğümleri konu üzerinden mesaj yayımlar. Abone düğüm konum verisini alıp hareket kararı verebilir.
+48	Tarım robotu	RTK ile hesaplanan konum ROS üzerinden yayımlanır. Robot ekim sırasını izlemek için konum hatasını azaltır.
+49	Mobil robot haritası	Robot lazer ölçümleri ile çevre haritası oluşturur. SLAM aynı anda konum tahmini yapar.
+50	Uydu navigasyonu	GNSS alıcısı uydu sinyallerinden konum hesaplar. RTK düzeltmeleri uygun koşullarda konum hatasını azaltır.
+51	Bulanık mantık	Klasik mantık iki doğruluk değeri kullanır. Bulanık mantık sıfır ile bir arasında dereceli doğruluğa izin verir.
+52	Üyelik fonksiyonu	Bulanık bir küme için üyelik derecesi hesaplanır. Aynı sıcaklık hem ılık hem sıcak olabilir.
+53	Bulanık küme işlemleri	Yaygın bir yaklaşımda kesişim küçük, birleşim büyük üyelik değerini alır. Tümleyen bir eksi üyelik derecesidir.
+54	Durulaştırma	Bulanık denetim çıkışı tek sayısal değere çevrilir. Ağırlık merkezi yöntemi çıkış alanını kullanır.
+55	Kural tabanı	Bulanık denetim kuralları eğer ve ise yapısıyla yazılır. Sıcaklık yüksek ise fan hızı artırılır.
+56	Birim testi	Birim testi tek fonksiyon davranışını beklenen sonuç ile karşılaştırır. Bağımlılıklar gerektiğinde taklit edilir.
+57	Entegrasyon testi	Birden fazla yazılım modülü birlikte çalıştırılır. Entegrasyon testi veri aktarımı ve arayüz uyumunu sınar.
+58	Regresyon testi	Yazılım güncellemesi sonrası önceki özellikler tekrar sınanır. Regresyon testi eski hataların geri dönüşünü yakalar.
+59	Sürüm kontrolü	Git kaynak kodu değişikliklerini geçmişte saklar. Her kayıt belirli bir yazılım sürümünü tanımlar.
+60	Sürekli entegrasyon	Her kod değişikliği sonrası birim testi ve entegrasyon testi otomatik çalıştırılabilir. Hatalar erken görülür.

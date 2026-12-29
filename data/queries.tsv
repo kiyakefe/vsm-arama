@@ -1,0 +1,29 @@
+id	query	relevant	intent
+1	terim sıklığı	1 5	Terim tekrarının ölçülmesi veya saklanması
+2	vektör kosinüs benzerliği	3 4	Vektörler arası benzerlik
+3	arama sonuç precision recall	6 9	İki ölçütün birlikte arama değerlendirmesinde kullanımı
+4	ilk ilgili belge sırası	8	İlk isabete dayalı ölçüt
+5	sayfa değiştirme FIFO	11 12 14	FIFO seçimi ve sonuçları
+6	son erişim bellek sayfa	13	Son kullanıma dayalı çıkarma
+7	kilitlenme döngüsel bekleme	16 18 20	Döngü koşulu veya örneği
+8	kaynak kaynak güvenli sıra	17 19	Güvenli tahsis sırası
+9	graf arama kuyruk	22	Kuyrukla graf gezme
+10	ikili ağaç	21 24	İkili ağaç biçimli veri yapıları
+11	karar ağacı sınıflandırma	26 27	Ağaçla sınıf tahmini
+12	model doğrulama veri	29	Modeli ayrılmış veriyle sınama
+13	veri tabanı SQL	31 32 34	SQL ile erişim veya işlem
+14	tablo anahtar	32 33	İlişkisel tablo anahtarları
+15	veri aktarımı paket TCP UDP	36 37	Taşıma protokolü davranışı
+16	alan adı IP adresi	38	Ad çözümleme
+17	RAID disk disk eşlik	43 44	Eşlik kullanan RAID düzeyleri
+18	veri kopya disk	42 45	Kopyayla veri koruma
+19	robot konum ROS	47 48	ROS üzerinde konum aktarımı
+20	hassas uydu konum RTK	46 48 50	RTK ile konum tayini
+21	bulanık küme üyelik	52 53	Üyelik ve küme işlemleri
+22	bulanık denetim sıcaklık	55	Sıcaklığa bağlı denetim kuralı
+23	yazılım testi	56 57 58 60	Yazılım test türleri ve çalıştırılması
+24	kod değişikliği otomatik test	60	Değişiklik sonrası otomatik sınama
+25	sayfa değiştirme algoritmaları	11 12 13 14	Sayfa çıkarma yöntemleri ve etkileri
+26	veritabanı dizinleri	31	Veri tabanı indeksinin eş anlamlı ifadesi
+27	TF IDF belge terim ağırlık	1 2 4	Metin ağırlıklandırma bileşenleri
+28	veri	29 31 32 33 34 35 36 37 41 42 43 44 45 47 57	Veri ayırma, depolama, yönetim veya iletimi
